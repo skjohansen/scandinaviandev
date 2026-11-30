@@ -25,7 +25,8 @@ home_points:
   - Full SDLC lifecycle (ideation → decommissioning)
   - AI-automated threat modeling & compliance checks
   - Security by design for SaaS & embedded systems
-  - Compliance-ready for GDPR, NIS2 & EU AI Act
+  - Organisational compliance with GDPR and NIS2 
+  - Product compliance with CRA and the AI Act
 footer_title: Engineering Training
 home_illustration: sdlc-pipeline.svg   # inline SVG in _includes/illustrations/
 
@@ -37,8 +38,8 @@ included:
   - The full SDLC with security as a core pillar
   - Security by design for SaaS, embedded and hybrid products
   - AI-assisted threat modeling, validation and compliance checks
-  - Alignment with ISO/IEC 27034 and NIST SSDF
-  - Compliance with GDPR, NIS2 and the AI Act
+  - Organisational compliance with GDPR and NIS2 
+  - Product compliance with CRA and the AI Act
 audience: >-
   Nordic SMEs of 30–200 employees with an engineering team of at least 10,
   building SaaS, deeptech or combined cloud and physical products.

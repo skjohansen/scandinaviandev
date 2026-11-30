@@ -14,6 +14,37 @@ redirect_from:
 {%- assign c = site.contact -%}
 {%- assign l = site.legal -%}
 
+{%- assign f = site.data.founder -%}
+<section class="section section--tight founder" aria-labelledby="founder-title">
+  <div class="container">
+    <hr class="divider founder__divider">
+    <div class="about__grid">
+      <div class="about__text">
+        <p class="eyebrow">About the founder</p>
+        <h2 class="founder__name" id="founder-title">{{ f.name }}</h2>
+        <p class="lead lead--strong">{{ f.lead }}</p>
+        {% for p in f.bio %}<p>{{ p }}</p>{% endfor %}
+
+      </div>
+
+      <aside class="legal-panel" aria-labelledby="founder-profile-heading">
+        <h3 class="legal-panel__title" id="founder-profile-heading">Founder profile</h3>
+        <dl class="legal-list">
+          {% for row in f.profile %}
+            <div><dt>{{ row.label }}</dt><dd>{% if row.url %}<a href="{{ row.url }}" rel="noopener">{{ row.value }}</a>{% else %}{{ row.value }}{% endif %}</dd></div>
+          {% endfor %}
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{%- capture cta_text -%}
+  <a href="https://skjohansen.com" rel="noopener">skjohansen.com</a> · <a href="mailto:{{ c.email }}">{{ c.email }}</a>, or book 30 minutes directly.
+{%- endcapture -%}
+{% include cta.html title="Reach out to learn more on how we can help" text=cta_text %}
+
+
 <section class="section about">
   <div class="container about__grid">
     <div class="about__text" id="story">
@@ -35,10 +66,6 @@ redirect_from:
         engineering team rather than beside it.
       </p>
 
-      <hr class="divider divider--compact">
-
-      <p class="about__quote">Poor quality is poor security.</p>
-      <p class="about__note">Founded 2019. Based in {{ c.city }}, {{ c.country }}. Working with product teams across the Nordics and the EU.</p>
     </div>
 
     <aside class="legal-panel" id="legal" aria-labelledby="legal-heading">
@@ -55,34 +82,5 @@ redirect_from:
   </div>
 </section>
 
-{%- assign f = site.data.founder -%}
-<section class="section section--tight founder" aria-labelledby="founder-title">
-  <div class="container">
-    <hr class="divider founder__divider">
-    <div class="about__grid">
-      <div class="about__text">
-        <p class="eyebrow">About the founder</p>
-        <h2 class="founder__name" id="founder-title">{{ f.name }}</h2>
-        <p class="lead lead--strong">{{ f.lead }}</p>
-        {% for p in f.bio %}<p>{{ p }}</p>{% endfor %}
-        <hr class="divider divider--compact">
-        <p class="about__quote">{{ f.quote }}</p>
-        <p class="about__note">{{ f.note }}</p>
-      </div>
 
-      <aside class="legal-panel" aria-labelledby="founder-profile-heading">
-        <h3 class="legal-panel__title" id="founder-profile-heading">Founder profile</h3>
-        <dl class="legal-list">
-          {% for row in f.profile %}
-            <div><dt>{{ row.label }}</dt><dd>{% if row.url %}<a href="{{ row.url }}" rel="noopener">{{ row.value }}</a>{% else %}{{ row.value }}{% endif %}</dd></div>
-          {% endfor %}
-        </dl>
-      </aside>
-    </div>
-  </div>
-</section>
 
-{%- capture cta_text -%}
-  <a href="https://skjohansen.com" rel="noopener">skjohansen.com</a> · <a href="mailto:{{ c.email }}">{{ c.email }}</a>, or book 30 minutes directly.
-{%- endcapture -%}
-{% include cta.html title="Talk to the person who does the work" text=cta_text %}

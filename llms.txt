@@ -27,6 +27,6 @@ The four quality characteristics of software — maintainability, security, perf
 
 ## Optional
 
-- [Book an intro call](https://calendly.com/scandinavian-dev): 30-minute discovery call.
+- [Book an intro call](https://calendly.com/scandinavian-dev/discovery): 30-minute discovery call.
 - [Sitemap](https://scandinavian.dev/sitemap.xml): Every URL on the site.
 - [robots.txt](https://scandinavian.dev/robots.txt): Search engine rules.
