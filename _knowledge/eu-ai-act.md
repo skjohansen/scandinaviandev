@@ -1,0 +1,140 @@
+---
+title: EU AI Act
+description: >-
+  The EU AI Act sorts artificial intelligence by risk, not by technology.
+  What the regulation actually demands, the dates that matter after the
+  2026 Digital Omnibus, and how to prepare without turning it into a fire
+  drill.
+eyebrow: Knowledge bank
+order: 4
+reading_time: 7
+lead: >-
+  The AI Act's prohibitions and GPAI rules are already in force,
+  transparency duties apply since August 2026, and the high-risk regime
+  lands in December 2027. Here is what the AI Act means for your AI
+  systems, and how to get ready one step at a time.
+card_text: >-
+  The EU AI Act regulates AI by risk, not by technology: banned
+  practices, high-risk systems, transparency duties and separate rules
+  for general-purpose models. A practical introduction to the
+  obligations, the dates after the 2026 Digital Omnibus, and how to
+  prepare.
+offerings:
+  - product-security-engineering
+  - security-due-diligence
+  - fractional-ciso
+cta_title: Get AI Act-ready without the fire drill
+cta_text: Book a 30-minute call and we will map the AI Act obligations to your AI systems and development pipeline.
+---
+
+## What the EU AI Act actually is
+
+The EU AI Act (Regulation (EU) 2024/1689) is the first comprehensive law
+regulating artificial intelligence. Its core idea: AI is regulated by
+risk, not by technology. Every AI system is sorted into one of four
+buckets:
+
+- **Prohibited practices.** AI that manipulates users subliminally,
+  exploits vulnerabilities, enables social scoring by public authorities,
+  or performs real-time biometric identification in public spaces (with
+  narrow law enforcement exceptions). In force since 2 February 2025.
+- **High-risk systems.** AI used in areas like hiring, credit scoring,
+  education, critical infrastructure or law enforcement. Providers need
+  a risk management system, quality data governance, technical
+  documentation, human oversight, accuracy and robustness, plus
+  conformity assessment, CE marking and registration in the EU database.
+- **Transparency duties.** Chatbots must disclose they are AI, and
+  AI-generated and manipulated content (deepfakes) must be labelled and
+  machine-readable marked.
+- **General-purpose AI models (GPAI).** A separate regime for foundation
+  models: technical documentation, training-data summaries and copyright
+  compliance, with extra obligations (adversarial testing, incident
+  reporting) for models with systemic risk.
+
+The timeline is phased: prohibitions since February 2025, GPAI rules
+since August 2025, transparency duties since 2 August 2026, and, after
+the 2026 Digital Omnibus, high-risk obligations for Annex III systems on
+2 December 2027 and for AI embedded in regulated products (Annex I) on
+2 August 2028.
+
+## The quick steps, in practice
+
+1. **Inventory your AI systems.** List everything you build, buy, embed
+   or deploy: your own models, third-party models you integrate
+   (including copilots and chat APIs), and AI features in products you
+   sell in the EU.
+2. **Classify each system.** Sort them against the four buckets. Most
+   business AI ends up in the transparency bucket or below the
+   high-risk threshold; the surprises usually come from HR, credit and
+   safety functions that quietly meet an Annex III category.
+3. **Check the prohibitions now.** They already apply. Walk your use
+   cases against Article 5: no social scoring, no manipulative design,
+   no real-time biometrics in public spaces.
+4. **Close the transparency gaps.** Disclose chatbots as AI, label
+   AI-generated content, and mark synthetic media so it is
+   machine-readable. This is live since August 2026 and cheap to fix in
+   the UI.
+5. **Plan for the high-risk regime.** If you have Annex III systems,
+   budget the December 2027 date: risk management, documentation, human
+   oversight, QMS, conformity assessment and CE marking do not appear
+   overnight.
+
+## Making it stick
+
+- **Maintain a living AI register.** New models and AI features ship
+  every sprint. The register should record system, purpose, provider,
+  risk class and evidence, and be reviewed quarterly.
+- **Make classification a gate, not a project.** Add an "AI impact
+  check" to your design and procurement process, the same way you treat
+  threat modelling or DPIAs.
+- **Flow obligations through contracts.** If you deploy a vendor's AI
+  system, you are a deployer with duties of your own. If you build on
+  third-party models, get the documentation the Act expects from the
+  GPAI provider.
+- **Reuse what you already have.** Risk management, documentation and
+  human oversight are familiar from ISO 27001, GDPR and the CRA. One
+  coherent compliance picture beats three parallel programmes.
+- **Train the product people.** The classification questions land on
+  product managers and designers, not only on legal. An hour of
+  training prevents most misclassifications.
+
+## Where AI changes the game
+
+- **The regulated subject is AI itself.** Unlike the CRA, where AI is
+  one angle among many, here AI is the topic: the whole regulation is
+  about building and deploying it responsibly.
+- **Security is built in.** High-risk systems must be resilient against
+  attempts to manipulate the model or its training data: data poisoning,
+  model inversion and adversarial examples are named threats. Secure AI
+  development and the CRA's requirements overlap heavily; build one
+  pipeline that satisfies both.
+- **AI accelerates its own compliance.** Drafting technical
+  documentation, mapping obligations to controls and classifying use
+  cases are structured, text-heavy work where AI tooling saves weeks;
+  the judgement stays with your people.
+- **Assume the Act will keep moving.** The 2026 Digital Omnibus already
+  moved the high-risk deadlines. Track the Commission's guidance and
+  codes of practice rather than treating any single date as permanent.
+
+## The bottom line
+
+The AI Act sets fines of up to EUR 35 million or 7% of global turnover
+for prohibited practices, and up to EUR 15 million or 3% for other
+violations. But the real argument for starting now is simpler: the
+prohibitions and GPAI rules are already enforceable, transparency duties
+are live, and customers and procurement teams increasingly ask for AI
+governance before they ask regulators to.
+
+Teams that inventory, classify and gate their AI work today convert the
+December 2027 deadline from a fire drill into a routine.
+
+At Scandinavian Dev we help you do exactly that: from your AI system
+inventory and risk classification, over secure AI development in your
+existing pipeline, to the documentation and oversight the AI Act
+demands.
+
+## Further reading
+
+- [European Commission: The AI Act](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
+- [Regulation (EU) 2024/1689, full text](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+- [Regulation AI: AI Act deadlines after the 2026 Omnibus](https://www.regulation-ai.eu/en/deadlines/)
