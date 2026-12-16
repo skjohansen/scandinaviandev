@@ -1,24 +1,24 @@
 ---
 title: Secure Coding with Generative AI
 description: >-
-  What the Cyber Resilience Act and current research say about AI-generated
-  code: the manufacturer is responsible regardless of author, generated code
-  is not automatically secure, and compliance evidence must come from the
-  pipeline, not from paperwork.
+  What secure coding with generative AI actually is: the CRA holds the
+  manufacturer responsible regardless of author, research shows generated
+  code is not automatically secure, and the fix is a review bar plus
+  pipeline-generated evidence. A practical introduction for European
+  product teams.
 eyebrow: Knowledge bank
 order: 2
 reading_time: 7
 lead: >-
-  The Cyber Resilience Act attaches its cybersecurity requirements to the
-  product, not to the process that produced it. This article summarises
-  what that means when part of your code is drafted by an AI — what the
-  regulation expects, what the research shows, and which practices make
-  AI-assisted development both fast and defensible.
+  Secure coding with generative AI is not a new discipline — it is your
+  existing review, testing and evidence practices applied at the speed
+  the AI sets. Here is what the Cyber Resilience Act and current research
+  expect, and how your team can start this week.
 card_text: >-
-  What the CRA and current research actually say about AI-written code:
-  responsibility follows the product, not the author; generated code is
-  not automatically secure; and the evidence trail must be produced by
-  the pipeline, not by hand.
+  The CRA does not distinguish between human-written and AI-written code,
+  and research shows generated code is not automatically secure. What
+  secure coding with generative AI actually is: the review bar, the
+  evidence trail, and how AI itself helps enforce both.
 offerings:
   - product-security-engineering
   - security-champions
@@ -27,118 +27,114 @@ cta_title: Make AI-assisted development CRA-ready
 cta_text: Book a 30-minute call and we will map your AI-assisted SDLC to review, testing and evidence practices.
 ---
 
-## What the CRA requires, regardless of author
+## What secure coding with generative AI actually is
+
+Secure coding with generative AI is the practice of treating AI-generated
+code exactly like any other contribution: reviewed line by line, tested,
+and checked for dependencies and secrets — while letting the pipeline
+produce the compliance evidence as a by-product of the work.
 
 The Cyber Resilience Act's essential cybersecurity requirements attach to
-the product, not to the process that produced it. As manufacturer you are
-responsible for the result: the design, the reviews, the tests, the
-dependency checks and the vulnerability handling. Nowhere does the
-regulation distinguish between human-written and machine-written code. If
-an AI assistant drafts a vulnerable function, the vulnerability is yours
-the moment you ship it.
+the product, not to the process that produced it. Nowhere does the
+regulation distinguish between human-written and machine-written code: as
+manufacturer you are responsible for the design, the reviews, the tests
+and the vulnerability handling either way. If an AI assistant drafts a
+vulnerable function, the vulnerability is yours the moment you ship it.
 
-Two consequences follow for secure coding practice:
+That is the entire practice. Its power, like threat modeling's, is timing:
+a weakness you catch in review costs a comment to fix. The same weakness
+found in production costs an incident response, a patch cycle and your
+customers' trust. AI has not changed this trade-off — it has raised the
+stakes, because the volume of code arriving for review is now larger than
+any team can read casually.
 
-- **Responsibility cannot be delegated to a tool.** Every change needs a
-  named human who can explain what it does and why it is safe.
-- **Compliance evidence must exist as artefacts**, not as recollection. If
-  a regulator or an enterprise customer asks who reviewed a change, "we
-  trust our engineer" is not evidence; a recorded review with a name, a
-  test run and a timestamp is.
-
-The harmonised standards and Commission guidance are still arriving, so
-confirm the current wording on the official Commission and ENISA pages
-before you rely on any summary, including this one.
-
-## What the research shows about generated code
-
-Three findings from published research define the risk:
-
-1. **Generated code is not automatically secure.** A 2023 study presented
-   at CCS found that large language models frequently produce code with
-   exploitable weaknesses, and that typical prompts yield insecure output
-   ([arXiv:2310.02059](https://arxiv.org/abs/2310.02059)).
-2. **Volume outpaces review capacity.** A large-scale analysis of public
-   GitHub repositories found security-relevant differences in how
-   AI-assisted repositories evolve, with more churn and faster change
-   than human-maintained equivalents
-   ([arXiv:2510.26103](https://arxiv.org/abs/2510.26103)).
-3. **Confidence grows faster than scrutiny.** The same body of work
-   observes that developers using AI assistants report higher confidence
-   in code they have reviewed less thoroughly.
-
-Together these define the actual threat model: not malicious AI, but
-plausible code arriving faster than a team can read it, reviewed by
-humans who feel more assured than they have reason to be.
-
-## A documented case: CVE-2026-113731
-
-In October 2026, [CVE-2026-113731](https://vibesecradar.com/cves/CVE-2026-113731/)
-was published against djust, a Python web framework: a local MCP tool,
-`find_handlers_for_template`, accepted any absolute filesystem path and
-opened it, without path confinement, allowing a local client to probe
-which files exist and extract handler names from them
+The research is consistent on three points: generated code is not
+automatically secure ([CCS 2023 study](https://arxiv.org/abs/2310.02059));
+AI-assisted repositories change faster, with more churn, than
+human-maintained ones ([arXiv:2510.26103](https://arxiv.org/abs/2510.26103));
+and developers report higher confidence in code they have reviewed less
+thoroughly. In October 2026 this played out in public: a local tool in the
+djust web framework was published with
+[CVE-2026-113731](https://vibesecradar.com/cves/CVE-2026-113731/) — an
+absolute filesystem path opened without confinement
 ([GHSA-r57g-mc79-8hj2](https://github.com/advisories/GHSA-r57g-mc79-8hj2)).
-The maintainers rated it Low and fixed it in the next release.
+The change was AI-drafted, a sibling tool in the same file already had the
+correct guard, and no reviewer noticed until an external audit found it.
 
-Two facts make the case instructive. First, the change was traced to
-AI-drafted code: the tool was introduced without the guard. Second, a
-sibling tool in the same file already contained the correct confinement
-check, rejecting paths outside the project directory. The security
-pattern existed in the codebase; the generated code simply did not follow
-it, and no reviewer noticed until an external audit found it. The
-manufacturer's name still went on the advisory.
+## The quick steps, in practice
 
-## The four practices that follow
+1. **Write the review rule down.** No AI-generated change is merged
+   without a named human reviewer who can explain what the change does
+   and why it is safe. Agreeing this takes fifteen minutes.
+2. **Set the review bar.** Review generated diffs like any other
+   contribution: line by line, with tests. A useful framing: treat AI
+   output as a contribution from a fast junior developer who never tires,
+   never asks questions, and occasionally invents an API that does not
+   exist.
+3. **Wire the evidence into the pipeline.** Every merge records the named
+   reviewer, every build records which tests ran and passed, every
+   release stamps the timestamp and sign-off. The first automated log
+   entry takes an afternoon; after that nobody writes evidence by hand.
+4. **Scan dependencies and secrets on every change.** AI assistants are
+   as willing to add an unvetted dependency or a hardcoded token as any
+   hurried developer. Both checks belong in the pipeline, running at
+   generation speed.
+5. **Keep one accountable human per team.** Automated checks do not
+   remove judgement. A security champion owns the decisions when a check
+   flags generated code.
 
-The findings above map directly onto four engineering practices. None of
-them is specific to AI; all of them matter more because of it.
+## Making it stick
 
-### 1. Review generated code like any other contribution
+The failure mode is the big-policy approach: a security standard written
+once, announced, and then quietly ignored under delivery pressure. What
+works instead:
 
-Apply the existing bar for untrusted contributions: line-by-line review,
-tests, and automated security checks. A useful framing: treat AI output
-as a contribution from a fast junior developer who never asks questions
-and occasionally invents an API that does not exist. You would not merge
-a junior's pull request unread; generated code gets the same treatment.
+- **Review at the pull request, not at the release.** The evidence and the
+  scrutiny attach to each change when it happens, not in a batch before
+  shipping.
+- **Let security champions carry the bar.** One trained engineer per team
+  keeps review quality up and spreads the practice peer to peer — and
+  reviews the reviewers.
+- **Keep the record selective.** If the pipeline captures everything, the
+  volume of logs becomes its own problem. Record the reviewer, the test
+  result and the sign-off — not every byte of output.
+- **Rehearse the trail.** Occasionally ask of a past change: could we
+  show, in an afternoon, who reviewed it and what tests ran? If the
+  answer requires memory instead of a log, the practice is not sticking
+  yet.
 
-### 2. Let the pipeline produce the evidence
+## Where AI changes the game
 
-Compliance evidence should be a by-product of the work, not a separate
-documentation task:
+AI changes secure coding in both directions at once. It increases the
+volume of code that needs review — and it provides the only tool that can
+review at that same speed:
 
-- every merge records the named reviewer,
-- every build records which tests ran and passed, including automated
-  security checks on the diff,
-- every release stamps the timestamp and the sign-off.
+- **Automated security checks in the pipeline review AI output at the
+  speed it is generated**, giving humans time for judgement instead of
+  triage.
+- **AI-assisted review finds the missing guard** the djust case was about:
+  a model comparing a new tool against the patterns already present in
+  the codebase flags "this sibling function validates paths, this one
+  does not" faster than a tired reviewer.
+- **AI drafts the security controls too** — threat model candidates, test
+  scaffolding, dependency summaries — so the security work scales with
+  the feature work.
+- **The accountability stays human.** AI can propose, review and
+  summarise; the named reviewer who merges the change owns it. That is
+  also exactly what the CRA expects of you as manufacturer.
 
-Teams that release daily and answer an audit in an afternoon do so
-because the record already exists. Keep the record selective: capturing
-everything produces its own noise problem.
-
-### 3. Check dependencies and secrets on every change
-
-AI assistants are as willing to add an unvetted dependency or a hardcoded
-token as any hurried developer. Dependency scanning and secret detection
-belong in the pipeline, running on every change at generation speed.
-
-### 4. Keep a human accountable per team
-
-Automated checks do not remove the need for judgement. A security
-champion — one trained engineer per team — keeps the review quality up
-and owns the decision when a check flags generated code.
+Used well, AI turns evidence generation from paperwork into a
+by-product. Used badly, it produces checkbox noise. The difference is a
+team that knows the practices above well enough to supervise the tool.
 
 ## The bottom line
 
-The regulation does not care who wrote the code, and the research says
-generated code is not secure by default. The practices that follow —
-review at the same bar, evidence from the pipeline, dependency and secret
-scanning, and a named human per team — are what make AI-assisted
-development compatible with both. The code is yours the moment you ship
-it; these practices are how you make that a statement of confidence.
-
-If you want help building this into your SDLC, the services below are
-where we do exactly that.
+Secure coding with generative AI is not a new discipline — it is your
+existing practices, enforced at AI speed: a named reviewer behind every
+change, tests and security checks in the pipeline, and an evidence trail
+the work produces on its own. The CRA does not care who wrote the code;
+it cares that you can prove a human stood behind it. The services below
+are where we build exactly this practice into your SDLC.
 
 ---
 
