@@ -83,6 +83,47 @@ over the core requirements. What member states do add is enforcement:
 each state designates its national supervisory authority and sets
 national penalty rules within the Act's fine framework.
 
+## What counts as an "AI system"
+
+Everything in the Act hangs on one definition, Article 3(1):
+
+> "'AI system' means a machine-based system that is designed to operate
+> with varying levels of autonomy and that may exhibit adaptiveness after
+> deployment, and that, for explicit or implicit objectives, infers, from
+> the input it receives, how to generate outputs such as predictions,
+> content, recommendations, or decisions that can influence physical or
+> virtual environments;"
+
+Read it carefully and notice how wide it is. The definition does not
+mention machine learning, neural networks or any specific technique. The
+two operative elements are **autonomy** (the system determines its
+outputs with varying levels of autonomy) and **inference** (it infers,
+from the input it receives, how to generate outputs). The outputs
+listed, predictions, content, recommendations and decisions,
+deliberately cover the full landscape:
+
+- **Generative models**: image and video generators, text-to-speech,
+  and large language models, including copilots and chat interfaces
+  built on them.
+- **Classic machine learning**: fraud detection, churn prediction,
+  demand forecasting, credit scoring, anomaly detection, anything that
+  learns patterns from data and predicts or classifies.
+- **Recommender systems**: product, content and feed ranking engines,
+  even relatively simple collaborative-filtering ones.
+- **Computer vision and perception**: object detection, face
+  recognition, quality inspection from camera feeds.
+- **Robotics and agents**: autonomous systems and AI agents that plan
+  and act on physical or virtual environments.
+
+For most software teams the surprise is the reach into "ordinary"
+analytics: a scikit-learn model in a back-office dashboard is an AI
+system just as much as a frontier LLM. What is generally **not** covered
+are basic data processing and deterministic rule engines: a workflow
+that applies fixed, human-defined rules to inputs without inferring
+anything from the data it receives falls outside the definition. In
+grey-zone cases, the Commission's guidelines on the AI system
+definition are the place to check.
+
 ## The quick steps, in practice
 
 1. **Inventory your AI systems.** List everything you build, buy, embed
