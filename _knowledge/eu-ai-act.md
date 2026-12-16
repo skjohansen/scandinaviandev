@@ -74,11 +74,11 @@ have their own obligations, such as human oversight, monitoring and, for
 public bodies, fundamental rights impact assessments. Product safety law
 stops at the point of sale; the AI Act follows the system into operation.
 
-For companies in EU member states such as Sweden, one more point matters:
+For companies in EU member states such as Denmark and Sweden, one more point matters:
 the AI Act is a **regulation, not a directive**. It applies directly, in
-full, the moment its provisions take effect, without Sweden (or any other
+full, the moment its provisions take effect, without Denmark or Sweden (or any other
 member state) needing a separate national transposition law. There is no
-waiting for a Swedish implementation act, and no national discretion
+waiting for a implementation act, and no national discretion
 over the core requirements. What member states do add is enforcement:
 each state designates its national supervisory authority and sets
 national penalty rules within the Act's fine framework.
