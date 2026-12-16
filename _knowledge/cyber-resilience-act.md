@@ -129,6 +129,6 @@ the CRA demands.
 
 ## Further reading
 
-- [European Commission: Cyber Resilience Act](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act)
+- [EU: Cyber Resilience Act website](https://www.cyberresilienceact.eu/)
 - [Regulation (EU) 2024/2847, full text](https://eur-lex.europa.eu/eli/reg/2024/2847/oj)
-- [Dataguard: CRA compliance guide and timeline](https://www.dataguard.com/cyber-resilience-act/)
+
