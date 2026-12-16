@@ -147,9 +147,3 @@ this practice.
 - [Secure by Design and Default Playbook (draft PDF)](https://www.enisa.europa.eu/sites/default/files/2026-03/ENISA_Secure_By_Design_and_Default_Playbook_v0.4_draft_for_consultation.pdf) —
   the consultation draft, for the details behind the principles.
 
----
-
-*Disclaimer: this article describes our practical understanding of how to
-read the Cyber Resilience Act. It is not legal advice — always check the
-Commission's and ENISA's official pages and consult your own adviser
-before acting on it.*
