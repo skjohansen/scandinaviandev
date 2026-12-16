@@ -1,0 +1,41 @@
+---
+title: Knowledge Bank
+description: >-
+  Practical security knowledge for European product teams, written by the
+  engineers who teach it. Every article connects straight to the offering
+  that puts its ideas into practice.
+permalink: /knowledge/
+---
+{%- assign articles = site.knowledge | sort: "order" -%}
+
+<section class="page-intro">
+  <div class="container">
+    <p class="eyebrow">Knowledge bank</p>
+    <h1>Security knowledge, straight from practice</h1>
+    <p class="lead">
+      Short, practical articles on how quality-minded teams build security
+      into their products. No fear, no jargon — and every article ends with
+      the services that turn the ideas into results.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <ul class="card-grid" role="list">
+      {%- for k in articles -%}
+        <li>
+          <article class="offer-card">
+            <p class="offer-card__tag">{{ k.eyebrow | default: "Knowledge bank" }}</p>
+            <h2 class="offer-card__title"><a href="{{ k.url | relative_url }}">{{ k.title }}</a></h2>
+            <p>{{ k.card_text | default: k.description }}</p>
+          </article>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% include cta.html
+  title="Want this knowledge working in your team?"
+  text="Book a 30-minute call and we will map the articles to your product and roadmap." %}

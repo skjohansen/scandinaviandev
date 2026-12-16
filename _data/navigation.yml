@@ -1,5 +1,7 @@
 # Main navigation (header + footer). Order matters.
 - title: Offerings
   url: /offerings/
+- title: Knowledge Bank
+  url: /knowledge/
 - title: About & Contact
   url: /contact/
