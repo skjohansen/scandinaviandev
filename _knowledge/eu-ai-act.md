@@ -42,7 +42,8 @@ buckets:
   education, critical infrastructure or law enforcement. Providers need
   a risk management system, quality data governance, technical
   documentation, human oversight, accuracy and robustness, plus
-  conformity assessment, CE marking and registration in the EU database.
+  conformity assessment, CE marking and registration in 
+the EU database.
 - **Transparency duties.** Chatbots must disclose they are AI, and
   AI-generated and manipulated content (deepfakes) must be labelled and
   machine-readable marked.
@@ -56,6 +57,31 @@ since August 2025, transparency duties since 2 August 2026, and, after
 the 2026 Digital Omnibus, high-risk obligations for Annex III systems on
 2 December 2027 and for AI embedded in regulated products (Annex I) on
 2 August 2028.
+
+It is worth knowing where this design comes from. The Act is
+primarily modeled on EU **product safety legislation**: the high-risk
+regime borrows the New Legislative Framework playbook used for machinery,
+toys and medical devices, including conformity assessment, harmonised
+standards, CE marking, and the split between standalone systems (Annex
+III) and AI embedded in already-regulated products (Annex I). An AI
+system is treated as a product placed on the market, and its provider
+carries the manufacturer's role.
+
+But the Act also stretches past classic product rules. It adds governance
+machinery (an AI Office, national authorities, an EU database) and,
+unusually, duties on the **use side**: deployers of high-risk systems
+have their own obligations, such as human oversight, monitoring and, for
+public bodies, fundamental rights impact assessments. Product safety law
+stops at the point of sale; the AI Act follows the system into operation.
+
+For companies in EU member states such as Sweden, one more point matters:
+the AI Act is a **regulation, not a directive**. It applies directly, in
+full, the moment its provisions take effect, without Sweden (or any other
+member state) needing a separate national transposition law. There is no
+waiting for a Swedish implementation act, and no national discretion
+over the core requirements. What member states do add is enforcement:
+each state designates its national supervisory authority and sets
+national penalty rules within the Act's fine framework.
 
 ## The quick steps, in practice
 
@@ -82,7 +108,8 @@ the 2026 Digital Omnibus, high-risk obligations for Annex III systems on
 ## Making it stick
 
 - **Maintain a living AI register.** New models and AI features ship
-  every sprint. The register should record system, purpose, provider,
+  every sprint. The regis
+ter should record system, purpose, provider,
   risk class and evidence, and be reviewed quarterly.
 - **Make classification a gate, not a project.** Add an "AI impact
   check" to your design and procurement process, the same way you treat
@@ -119,7 +146,8 @@ the 2026 Digital Omnibus, high-risk obligations for Annex III systems on
 ## The bottom line
 
 The AI Act sets fines of up to EUR 35 million or 7% of global turnover
-for prohibited practices, and up to EUR 15 million or 3% for other
+for prohibited practices, and up to EUR 15 millio
+n or 3% for other
 violations. But the real argument for starting now is simpler: the
 prohibitions and GPAI rules are already enforceable, transparency duties
 are live, and customers and procurement teams increasingly ask for AI
