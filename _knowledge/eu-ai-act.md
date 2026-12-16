@@ -135,6 +135,7 @@ demands.
 
 ## Further reading
 
+- [European Commission: AI Act Single Information Platform](https://ai-act-service-desk.ec.europa.eu/en)
 - [European Commission: The AI Act](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
 - [Regulation (EU) 2024/1689, full text](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
 - [Regulation AI: AI Act deadlines after the 2026 Omnibus](https://www.regulation-ai.eu/en/deadlines/)
