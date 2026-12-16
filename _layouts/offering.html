@@ -34,6 +34,27 @@ layout: default
       {% endif %}
     </figure>
   </div>
+
+  {%- comment -%} Knowledge-bank articles that name this offering in their
+    `offerings` front matter — keeps articles and services tightly coupled.
+  {%- endcomment -%}
+  {%- assign related = site.knowledge | where_exp: "k", "k.offerings contains page.slug" | sort: "order" -%}
+  {%- if related.size > 0 -%}
+    <div class="container">
+      <h2 class="label">From the knowledge bank</h2>
+      <ul class="card-grid" role="list">
+        {%- for k in related -%}
+          <li>
+            <article class="offer-card">
+              <h3 class="offer-card__title"><a href="{{ k.url | relative_url }}">{{ k.title }}</a></h3>
+              <p class="offer-card__tag">Knowledge bank</p>
+              <p>{{ k.card_text | default: k.description }}</p>
+            </article>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
 </article>
 
 {% include cta.html title=page.cta_title text=page.cta_text %}

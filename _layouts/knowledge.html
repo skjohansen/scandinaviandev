@@ -1,0 +1,47 @@
+---
+layout: default
+---
+{%- comment -%}
+  One template for every knowledge-bank article.
+  Content comes from the front matter and body in _knowledge/<name>.md.
+  `offerings` is a list of offering slugs (filenames in _offerings/) —
+  the selling angle: every article ends with the services that put
+  its ideas into practice.
+{%- endcomment -%}
+{%- assign t = site.data.i18n[site.lang] -%}
+
+<article class="section knowledge-page">
+  <div class="container">
+    <p class="eyebrow">{{ page.eyebrow }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.lead }}</p>
+
+    {{ content }}
+
+    <h2 class="label">How we help you put this into practice</h2>
+    <ul class="card-grid" role="list">
+      {%- for slug in page.offerings -%}
+        {%- assign o = site.offerings | where: "slug", slug | first -%}
+        <li>
+          <article class="offer-card">
+            <h3 class="offer-card__title"><a href="{{ o.url | relative_url }}">{{ o.title }}</a></h3>
+            <p class="offer-card__tag">{{ o.card_tag | default: "Offering" }}</p>
+            <p>{{ o.card_text | default: o.lead }}</p>
+          </article>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- assign others = site.knowledge | where_exp: "k", "k.slug != page.slug" | sort: "order" -%}
+    {%- if others.size > 0 -%}
+      <h2 class="label">More from the knowledge bank</h2>
+      <ul role="list">
+        {%- for k in others -%}
+          <li><a href="{{ k.url | relative_url }}">{{ k.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</article>
+
+{% include cta.html title=page.cta_title text=page.cta_text %}
